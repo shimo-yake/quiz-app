@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<!-- lang="ja"：このページが日本語であることをブラウザに伝える -->
+<html lang="ja">
+<head>
+  <!-- 文字コードをUTF-8に指定（日本語の文字化けを防ぐ） -->
+  <meta charset="UTF-8">
+  <!-- スマートフォンでも画面幅に合わせて表示させる設定 -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- ブラウザのタブに表示されるタイトル -->
+  <title>寺社仏閣 一般常識クイズ</title>
+  <!-- 見た目（デザイン）を指定するCSSファイルを読み込む -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- ページ全体を囲む枠（中央寄せ・幅の制限に使う） -->
+  <main class="container">
+
+    <!-- タイトル部分 -->
+    <header class="title-area">
+      <p class="sub-title">一般常識</p>
+      <h1>寺社仏閣クイズ</h1>
+    </header>
+
+    <!-- ===== 出題画面 ===== -->
+    <!-- クイズ中に表示される画面。中身は script.js が書き換える -->
+    <section id="quiz-screen" class="card">
+      <!-- 「第1問 / 全5問」のような進み具合を表示する場所 -->
+      <p id="progress" class="progress"></p>
+      <!-- 問題文を表示する場所 -->
+      <h2 id="question" class="question"></h2>
+      <!-- 4つの選択肢ボタンが入る場所（ボタンは script.js が作る） -->
+      <div id="choices" class="choices"></div>
+
+      <!-- 回答後に表示される正解・不正解のフィードバック欄 -->
+      <!-- hidden：最初は非表示にしておき、回答後に表示する -->
+      <div id="feedback" class="feedback" hidden>
+        <!-- 「〇 正解！」「✕ 不正解…」を表示する場所 -->
+        <p id="feedback-result" class="feedback-result"></p>
+        <!-- 問題の解説を表示する場所 -->
+        <p id="feedback-explanation" class="feedback-explanation"></p>
+      </div>
+
+      <!-- 次の問題へ進むボタン（回答するまでは非表示） -->
+      <button id="next-button" class="main-button" type="button" hidden>次の問題へ</button>
+    </section>
+
+    <!-- ===== 結果画面 ===== -->
+    <!-- 全問回答後に表示される画面（最初は非表示） -->
+    <section id="result-screen" class="card result" hidden>
+      <h2>結果</h2>
+      <!-- 「5問中 3問正解」のようなスコアを表示する場所 -->
+      <p id="score" class="score"></p>
+      <!-- 点数に応じたひとことメッセージを表示する場所 -->
+      <p id="result-message" class="result-message"></p>
+      <!-- クイズを最初からやり直すボタン -->
+      <button id="retry-button" class="main-button" type="button">もう一度挑戦する</button>
+    </section>
+  </main>
+
+  <!-- クイズの動き（出題・判定・採点）を担当するJavaScriptを読み込む -->
+  <!-- 上のHTMLを読み込んだ後に実行させるため、bodyの最後に書いている -->
+  <script src="script.js"></script>
+</body>
+</html>

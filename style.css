@@ -1,0 +1,263 @@
+/* =========================================
+   色の設定
+   和風の色をここでまとめて定義し、下のCSSで var(--名前) として使う。
+   色を変えたいときはここを書き換えるだけでよい。
+   ========================================= */
+:root {
+  --washi: #f7f3e8;      /* 和紙色：ページの背景 */
+  --sumi: #2b2b2b;       /* 墨色：文字の色 */
+  --shu: #c0392b;        /* 朱色：アクセント・不正解の色 */
+  --matcha: #5b7f3a;     /* 抹茶色：正解の色 */
+  --kincha: #b8860b;     /* 金茶：問題番号の色 */
+  --border: #d8cfb8;     /* 枠線の色 */
+}
+
+/* 幅や高さの計算に枠線と余白を含める（レイアウトを崩れにくくする） */
+* {
+  box-sizing: border-box;
+}
+
+/* =========================================
+   ページ全体
+   ========================================= */
+body {
+  margin: 0;
+  min-height: 100vh;                   /* 画面の高さいっぱいに背景を広げる */
+  background-color: var(--washi);
+  /* 細かい点を並べて、和紙のようなうっすらとした模様を出す */
+  background-image: radial-gradient(rgba(0, 0, 0, 0.025) 1px, transparent 1px);
+  background-size: 6px 6px;
+  color: var(--sumi);
+  /* 和風に見せるため明朝体を指定（左から順に、使えるフォントが使われる） */
+  font-family: "Yu Mincho", "YuMincho", "Hiragino Mincho ProN", "Noto Serif JP", serif;
+  line-height: 1.7;                    /* 行の間隔を広めにして読みやすくする */
+}
+
+/* 中身の横幅を最大640pxにして、画面中央に配置する */
+.container {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 40px 20px;
+}
+
+/* =========================================
+   タイトル部分
+   ========================================= */
+.title-area {
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+/* 「一般常識」の小見出し（朱色・字間を広く） */
+.sub-title {
+  margin: 0;
+  color: var(--shu);
+  letter-spacing: 0.4em;
+  font-size: 0.9rem;
+}
+
+/* 「寺社仏閣クイズ」の大見出し */
+h1 {
+  margin: 4px 0 0;
+  font-size: 2rem;
+  letter-spacing: 0.2em;
+  font-weight: 600;
+}
+
+/* 大見出しの下に朱色の短い線を引く飾り */
+h1::after {
+  content: "";
+  display: block;
+  width: 60px;
+  height: 3px;
+  margin: 12px auto 0;
+  background-color: var(--shu);
+}
+
+/* =========================================
+   カード（出題画面・結果画面の白い枠）
+   ========================================= */
+.card {
+  background-color: #fffdf7;
+  border: 1px solid var(--border);
+  border-top: 4px solid var(--shu);    /* 上辺だけ朱色の太線にする */
+  padding: 28px 24px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05); /* うっすら影をつけて浮かせる */
+}
+
+/* 「第1問 / 全5問」の表示 */
+.progress {
+  margin: 0 0 8px;
+  color: var(--kincha);
+  font-size: 0.9rem;
+  letter-spacing: 0.1em;
+}
+
+/* 問題文 */
+.question {
+  margin: 0 0 24px;
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+/* =========================================
+   選択肢ボタン
+   ========================================= */
+
+/* 選択肢を縦に並べ、ボタン同士の間隔を12pxあける */
+.choices {
+  display: grid;
+  gap: 12px;
+}
+
+/* 選択肢ボタンの基本の見た目 */
+.choice-button {
+  width: 100%;
+  padding: 14px 16px;
+  text-align: left;
+  font-family: inherit;                /* ボタンにも明朝体を使う */
+  font-size: 1rem;
+  color: var(--sumi);
+  background-color: #fff;
+  border: 1px solid var(--border);
+  cursor: pointer;                     /* マウスを乗せると指の形になる */
+  transition: background-color 0.2s, border-color 0.2s; /* 色をなめらかに変える */
+}
+
+/* マウスを乗せたときに朱色っぽくする（回答後の押せない状態では変えない） */
+.choice-button:hover:not(:disabled) {
+  border-color: var(--shu);
+  background-color: #fdf1ee;
+}
+
+/* 回答後（押せない状態）はカーソルを普通の矢印に戻す */
+.choice-button:disabled {
+  cursor: default;
+}
+
+/* 正解の選択肢：緑（抹茶色）で表示（script.js が correct クラスを付ける） */
+.choice-button.correct {
+  border-color: var(--matcha);
+  background-color: #eef4e6;
+  font-weight: 600;
+}
+
+/* 選んだ不正解の選択肢：赤（朱色）で表示（script.js が wrong クラスを付ける） */
+.choice-button.wrong {
+  border-color: var(--shu);
+  background-color: #fbe9e6;
+}
+
+/* =========================================
+   フィードバック欄（正解・不正解と解説）
+   ========================================= */
+.feedback {
+  margin-top: 20px;
+  padding: 16px;
+  border-left: 4px solid var(--sumi);  /* 左側に太い線をつける */
+  background-color: var(--washi);
+}
+
+/* 正解のとき：左の線を緑にする（script.js が is-correct クラスを付ける） */
+.feedback.is-correct {
+  border-left-color: var(--matcha);
+}
+
+/* 不正解のとき：左の線を朱色にする（script.js が is-wrong クラスを付ける） */
+.feedback.is-wrong {
+  border-left-color: var(--shu);
+}
+
+/* 「〇 正解！」「✕ 不正解…」の文字 */
+.feedback-result {
+  margin: 0 0 4px;
+  font-weight: 600;
+  font-size: 1.1rem;
+}
+
+/* 正解のときは文字を緑に */
+.is-correct .feedback-result {
+  color: var(--matcha);
+}
+
+/* 不正解のときは文字を朱色に */
+.is-wrong .feedback-result {
+  color: var(--shu);
+}
+
+/* 解説文 */
+.feedback-explanation {
+  margin: 0;
+  font-size: 0.95rem;
+}
+
+/* =========================================
+   「次の問題へ」「もう一度挑戦する」ボタン
+   ========================================= */
+.main-button {
+  display: block;
+  margin: 24px auto 0;                 /* 中央に配置する */
+  padding: 12px 36px;
+  font-family: inherit;
+  font-size: 1rem;
+  letter-spacing: 0.1em;
+  color: #fff;
+  background-color: var(--shu);
+  border: none;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+/* マウスを乗せると少し薄くして、押せることを伝える */
+.main-button:hover {
+  opacity: 0.85;
+}
+
+/* =========================================
+   結果画面
+   ========================================= */
+.result {
+  text-align: center;
+}
+
+/* 「結果」の見出し */
+.result h2 {
+  margin: 0 0 12px;
+  letter-spacing: 0.3em;
+}
+
+/* 「5問中 3問正解」のスコア表示（大きめの文字） */
+.score {
+  margin: 0;
+  font-size: 1.6rem;
+  font-weight: 600;
+}
+
+/* 点数に応じたひとことメッセージ */
+.result-message {
+  margin: 8px 0 0;
+}
+
+/* hidden が付いた要素を確実に非表示にする
+   （.main-button の display: block などに上書きされないようにするため） */
+[hidden] {
+  display: none !important;
+}
+
+/* =========================================
+   スマートフォン向け（画面幅480px以下のとき）
+   余白と文字を少し小さくして、狭い画面でも見やすくする
+   ========================================= */
+@media (max-width: 480px) {
+  .container {
+    padding: 24px 14px;
+  }
+
+  h1 {
+    font-size: 1.6rem;
+  }
+
+  .card {
+    padding: 22px 16px;
+  }
+}
